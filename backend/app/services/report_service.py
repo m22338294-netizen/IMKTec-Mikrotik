@@ -63,7 +63,7 @@ class ReportService:
                 ReportFile(
                     format=format_name,
                     path=str(path),
-                    public_url=f"/reports/{path.name}",
+                    public_url=f"/api/artifacts/reports/{path.name}",
                 )
             )
             if format_name == "md":

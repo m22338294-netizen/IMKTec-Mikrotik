@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from backend.app.analyzers.diagnosis_engine import DiagnosisEngine
+from backend.app.api.routes.artifacts import router as artifacts_router
 from backend.app.api.routes.health import router as health_router
 from backend.app.api.routes.sessions import router as sessions_router
 from backend.app.core.config import settings
@@ -68,8 +69,9 @@ app.add_middleware(
 
 # O SessionService fica no estado da app para ser recuperado pelas dependencias.
 app.state.session_service = session_service
-# Registramos as rotas de saude e de sessao.
+# Registramos as rotas de saude, sessao e artefatos.
 app.include_router(health_router)
+app.include_router(artifacts_router)
 app.include_router(sessions_router)
 # Exponibilizamos os artefatos locais para o frontend abrir os relatorios.
 app.mount("/reports", StaticFiles(directory=settings.reports_dir), name="reports")

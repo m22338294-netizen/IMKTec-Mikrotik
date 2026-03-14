@@ -22,6 +22,7 @@ class Settings:
     app_name: str = "MikroTik Troubleshooting Assistant"
     app_version: str = "0.1.0"
     environment: str = field(default_factory=lambda: os.getenv("MTA_ENV", "local"))
+    is_serverless_demo: bool = field(default_factory=lambda: bool(os.getenv("VERCEL")))
     api_host: str = field(default_factory=lambda: os.getenv("MTA_API_HOST", "127.0.0.1"))
     api_port: int = field(default_factory=lambda: int(os.getenv("MTA_API_PORT", "8000")))
     default_demo_dataset: str = field(default_factory=lambda: os.getenv("MTA_DEMO_DATASET", "broken_office"))
@@ -41,6 +42,19 @@ class Settings:
         return self.root_dir / "backend"
 
     @property
+    def writable_root_dir(self) -> Path:
+        """Retorna a base gravavel usada por sessoes, logs, backups e relatorios.
+
+        Localmente usamos a propria raiz do projeto. Em ambientes serverless como
+        a Vercel, gravamos em /tmp para evitar erros de escrita em filesystem
+        somente leitura.
+        """
+
+        if self.is_serverless_demo:
+            return Path(os.getenv("MTA_WRITABLE_DIR", "/tmp")) / "mikrotik-troubleshooting-assistant"
+        return self.root_dir
+
+    @property
     def data_dir(self) -> Path:
         """Retorna a pasta que concentra dados locais do projeto."""
         return self.root_dir / "data"
@@ -53,22 +67,22 @@ class Settings:
     @property
     def runtime_sessions_dir(self) -> Path:
         """Retorna a pasta de persistencia local das sessoes."""
-        return self.data_dir / "runtime" / "sessions"
+        return self.writable_root_dir / "data" / "runtime" / "sessions"
 
     @property
     def reports_dir(self) -> Path:
         """Retorna a pasta onde os relatorios locais sao gravados."""
-        return self.root_dir / "reports"
+        return self.writable_root_dir / "reports"
 
     @property
     def backups_dir(self) -> Path:
         """Retorna a pasta onde os backups locais sao salvos."""
-        return self.root_dir / "backups"
+        return self.writable_root_dir / "backups"
 
     @property
     def logs_dir(self) -> Path:
         """Retorna a pasta onde os logs locais do backend sao persistidos."""
-        return self.root_dir / "logs"
+        return self.writable_root_dir / "logs"
 
     def ensure_directories(self) -> None:
         """Garante que todas as pastas obrigatorias existam antes do bootstrap."""
