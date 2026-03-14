@@ -1,0 +1,21 @@
+[
+  {
+    "name": "broken_office",
+    "label": "Escritorio com falhas",
+    "description": "Cenario propositalmente quebrado para disparar os diagnosticos minimos do MVP.",
+    "recommended_for": "Demonstrar troubleshooting completo"
+  },
+  {
+    "name": "healthy_after_fix",
+    "label": "Escritorio apos correcao",
+    "description": "Cenario saudavel para comparar o antes e depois localmente.",
+    "recommended_for": "Comparacao e validacao de correcoes"
+  },
+  {
+    "name": "no_dns_branch",
+    "label": "Filial sem DNS",
+    "description": "Cenario funcional em IP, mas sem DNS configurado no roteador.",
+    "recommended_for": "Demonstrar falha de resolucao de nomes"
+  }
+]
+

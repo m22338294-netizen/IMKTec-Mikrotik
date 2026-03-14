@@ -1,0 +1,30 @@
+{
+  // O frontend nao usa emit por aqui; o Vite faz a parte de build e bundle.
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    // Alvo moderno para navegadores atuais usados no notebook do tecnico.
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    // Flags de interoperabilidade e conforto de import.
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    // Tipagem estrita para manter o frontend previsivel.
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

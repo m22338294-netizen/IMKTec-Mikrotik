@@ -1,0 +1,62 @@
+<!-- Logo vetorial local da IMKTEC recriada para uso offline no projeto. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Logo IMKTEC</title>
+  <desc id="desc">Marca IMKTEC com icone hexagonal de circuito, nome da empresa e slogan.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b4b78" />
+      <stop offset="100%" stop-color="#0d6095" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#062c46" flood-opacity="0.24" />
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" rx="32" fill="url(#bg)" />
+
+  <g transform="translate(320 182)" fill="none" stroke="#dff7ff" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+    <path d="M0 -122 L105 -61 L105 61 L0 122 L-105 61 L-105 -61 Z" stroke-width="10" opacity="0.96" />
+    <circle cx="0" cy="0" r="21" stroke-width="9" />
+
+    <path d="M0 -112 V-36" stroke-width="8" />
+    <circle cx="0" cy="-76" r="9" stroke-width="7" />
+    <path d="M0 36 V112" stroke-width="8" />
+    <circle cx="0" cy="76" r="9" stroke-width="7" />
+
+    <path d="M-82 -52 L-32 -24" stroke-width="8" />
+    <path d="M-96 -10 L-40 -4" stroke-width="8" />
+    <path d="M-82 52 L-32 24" stroke-width="8" />
+    <path d="M82 -52 L32 -24" stroke-width="8" />
+    <path d="M96 -10 L40 -4" stroke-width="8" />
+    <path d="M82 52 L32 24" stroke-width="8" />
+
+    <path d="M-58 -94 V-42" stroke-width="8" />
+    <circle cx="-58" cy="-62" r="8" stroke-width="6" />
+    <path d="M58 -94 V-42" stroke-width="8" />
+    <circle cx="58" cy="-62" r="8" stroke-width="6" />
+    <path d="M-58 42 V94" stroke-width="8" />
+    <circle cx="-58" cy="62" r="8" stroke-width="6" />
+    <path d="M58 42 V94" stroke-width="8" />
+    <circle cx="58" cy="62" r="8" stroke-width="6" />
+
+    <path d="M-104 -52 H-72" stroke-width="8" />
+    <circle cx="-88" cy="-52" r="6" stroke-width="5" />
+    <path d="M104 -52 H72" stroke-width="8" />
+    <circle cx="88" cy="-52" r="6" stroke-width="5" />
+    <path d="M-104 52 H-72" stroke-width="8" />
+    <circle cx="-88" cy="52" r="6" stroke-width="5" />
+    <path d="M104 52 H72" stroke-width="8" />
+    <circle cx="88" cy="52" r="6" stroke-width="5" />
+
+    <path d="M-80 -88 L-28 -42" stroke-width="7" opacity="0.95" />
+    <path d="M80 -88 L28 -42" stroke-width="7" opacity="0.95" />
+    <path d="M-80 88 L-28 42" stroke-width="7" opacity="0.95" />
+    <path d="M80 88 L28 42" stroke-width="7" opacity="0.95" />
+  </g>
+
+  <text x="320" y="344" fill="#dff7ff" font-size="24" font-family="Bahnschrift, 'Segoe UI', sans-serif" letter-spacing="2.4" text-anchor="middle">CHAMADOS</text>
+
+  <text x="320" y="446" fill="#f7feff" font-size="100" font-weight="700" font-family="Bahnschrift, 'Segoe UI', sans-serif" letter-spacing="3" text-anchor="middle">IMKTEC</text>
+  <text x="320" y="528" fill="#edf9ff" font-size="30" font-family="Bahnschrift, 'Segoe UI', sans-serif" letter-spacing="1.4" text-anchor="middle">SOLUCOES EM REDES CORPORATIVAS</text>
+  <line x1="108" y1="548" x2="532" y2="548" stroke="#dff7ff" stroke-width="2" opacity="0.76" />
+</svg>

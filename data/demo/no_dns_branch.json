@@ -1,0 +1,101 @@
+{
+  "snapshot_id": "demo-no-dns-branch",
+  "captured_at": "2026-03-14T00:00:00Z",
+  "source_mode": "demo",
+  "source_name": "no_dns_branch",
+  "system": {
+    "identity": "MikroTik-Branch-B",
+    "board_name": "RB750Gr3",
+    "model": "hEX",
+    "serial_number": "DEMO-NODNS-001",
+    "version": "7.15.3",
+    "uptime": "1d02:30:00",
+    "architecture_name": "mipsbe",
+    "cpu_load": 22,
+    "free_memory": 94371840,
+    "total_memory": 134217728,
+    "platform": "MikroTik"
+  },
+  "interfaces": [
+    { "name": "ether1", "type": "ether", "running": true, "disabled": false, "default_name": "ether1" },
+    { "name": "bridge-lan", "type": "bridge", "running": true, "disabled": false },
+    { "name": "ether2", "type": "ether", "running": true, "disabled": false, "default_name": "ether2" }
+  ],
+  "interface_lists": [
+    { "list_name": "WAN", "interface": "ether1" },
+    { "list_name": "LAN", "interface": "bridge-lan" }
+  ],
+  "bridges": [
+    { "name": "bridge-lan", "protocol_mode": "rstp", "vlan_filtering": false, "disabled": false }
+  ],
+  "bridge_ports": [
+    { "bridge": "bridge-lan", "interface": "ether2", "pvid": 1, "disabled": false }
+  ],
+  "bridge_vlans": [],
+  "vlans": [],
+  "ip_addresses": [
+    { "address": "198.51.100.10/24", "interface": "ether1", "network": "198.51.100.0", "disabled": false },
+    { "address": "192.168.50.1/24", "interface": "bridge-lan", "network": "192.168.50.0", "disabled": false }
+  ],
+  "routes": [
+    { "dst_address": "0.0.0.0/0", "gateway": "198.51.100.1", "active": true, "disabled": false, "dynamic": false, "distance": 1 }
+  ],
+  "dhcp_servers": [
+    {
+      "name": "dhcp-branch",
+      "interface": "bridge-lan",
+      "address_pool": "pool-branch",
+      "lease_time": "12h",
+      "authoritative": "yes",
+      "disabled": false
+    }
+  ],
+  "dhcp_networks": [
+    {
+      "address": "192.168.50.0/24",
+      "gateway": "192.168.50.1",
+      "dns_servers": []
+    }
+  ],
+  "dhcp_pools": [
+    {
+      "name": "pool-branch",
+      "ranges": ["192.168.50.100-192.168.50.180"],
+      "disabled": false
+    }
+  ],
+  "dhcp_clients": [
+    {
+      "interface": "ether1",
+      "status": "bound",
+      "address": "198.51.100.10/24",
+      "gateway": "198.51.100.1",
+      "use_peer_dns": false,
+      "disabled": false
+    }
+  ],
+  "pppoe_clients": [],
+  "dns": {
+    "servers": [],
+    "dynamic_servers": [],
+    "allow_remote_requests": true,
+    "cache_size": "1024KiB"
+  },
+  "nat_rules": [
+    {
+      "chain": "srcnat",
+      "action": "masquerade",
+      "out_interface_list": "WAN",
+      "comment": "masquerade-wan",
+      "disabled": false
+    }
+  ],
+  "firewall_rules": [],
+  "connectivity_checks": [
+    { "check_type": "ping_ip", "target": "1.1.1.1", "success": true, "detail": "latencia 17ms", "latency_ms": 17.0 }
+  ],
+  "notes": [
+    "Dataset para evidenciar falha por ausencia de DNS."
+  ]
+}
+

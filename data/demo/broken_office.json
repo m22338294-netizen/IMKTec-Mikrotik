@@ -1,0 +1,106 @@
+{
+  "snapshot_id": "demo-broken-office",
+  "captured_at": "2026-03-14T00:00:00Z",
+  "source_mode": "demo",
+  "source_name": "broken_office",
+  "system": {
+    "identity": "MikroTik-Office-A",
+    "board_name": "RB760iGS",
+    "model": "hEX S",
+    "serial_number": "DEMO-BROKEN-001",
+    "version": "7.16.2",
+    "uptime": "2d03:10:00",
+    "architecture_name": "arm",
+    "cpu_load": 34,
+    "free_memory": 134217728,
+    "total_memory": 268435456,
+    "platform": "MikroTik"
+  },
+  "interfaces": [
+    { "name": "ether1", "type": "ether", "running": true, "disabled": false, "default_name": "ether1" },
+    { "name": "bridge-lan", "type": "bridge", "running": true, "disabled": false },
+    { "name": "ether2", "type": "ether", "running": true, "disabled": false, "default_name": "ether2" },
+    { "name": "vlan10", "type": "vlan", "running": true, "disabled": false }
+  ],
+  "interface_lists": [
+    { "list_name": "WAN", "interface": "ether1" },
+    { "list_name": "LAN", "interface": "bridge-lan" }
+  ],
+  "bridges": [
+    { "name": "bridge-lan", "protocol_mode": "rstp", "vlan_filtering": false, "disabled": false }
+  ],
+  "bridge_ports": [],
+  "bridge_vlans": [],
+  "vlans": [
+    { "name": "vlan10", "vlan_id": 10, "interface": "bridge-lan", "disabled": false, "comment": "Usuarios" }
+  ],
+  "ip_addresses": [
+    { "address": "192.168.88.1/24", "interface": "bridge-lan", "network": "192.168.88.0", "disabled": false }
+  ],
+  "routes": [
+    { "dst_address": "192.168.88.0/24", "active": true, "disabled": false, "dynamic": false, "distance": 0 }
+  ],
+  "dhcp_servers": [
+    {
+      "name": "dhcp-lan",
+      "interface": "ether1",
+      "address_pool": "pool-lan",
+      "lease_time": "1d",
+      "authoritative": "after-2sec-delay",
+      "disabled": false
+    }
+  ],
+  "dhcp_networks": [
+    {
+      "address": "192.168.88.0/24",
+      "gateway": "192.168.99.1",
+      "dns_servers": ["8.8.8.8"]
+    }
+  ],
+  "dhcp_pools": [
+    {
+      "name": "pool-lan",
+      "ranges": ["10.0.10.100-10.0.10.200"],
+      "disabled": false
+    }
+  ],
+  "dhcp_clients": [
+    {
+      "interface": "bridge-lan",
+      "status": "bound",
+      "address": "192.168.0.10/24",
+      "gateway": "192.168.0.1",
+      "use_peer_dns": true,
+      "disabled": false
+    }
+  ],
+  "pppoe_clients": [],
+  "dns": {
+    "servers": ["8.8.8.8", "1.1.1.1"],
+    "dynamic_servers": [],
+    "allow_remote_requests": true,
+    "cache_size": "2048KiB",
+    "health": "error",
+    "last_error": "resolucao falhou via WAN"
+  },
+  "nat_rules": [],
+  "firewall_rules": [
+    {
+      "chain": "forward",
+      "action": "drop",
+      "protocol": "udp",
+      "dst_port": "53",
+      "out_interface_list": "WAN",
+      "comment": "block-dns-forward",
+      "disabled": false
+    }
+  ],
+  "connectivity_checks": [
+    { "check_type": "ping_ip", "target": "1.1.1.1", "success": false, "detail": "sem rota default" },
+    { "check_type": "dns_resolution", "target": "example.com", "success": false, "detail": "timeout de DNS" }
+  ],
+  "notes": [
+    "Dataset intencionalmente inconsistente para acionar diagnosticos."
+  ]
+}
+

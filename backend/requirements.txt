@@ -1,0 +1,10 @@
+# Framework HTTP local usado para expor a API do assistente.
+fastapi>=0.111,<1.0
+# Servidor ASGI usado para subir a aplicacao FastAPI no ambiente local.
+uvicorn[standard]>=0.30,<1.0
+# Camada de validacao e serializacao dos modelos de dominio.
+pydantic>=2.7,<3.0
+# Cliente da API do RouterOS para falar com MikroTik real sem depender de cloud.
+routeros-api>=0.21,<1.0
+# Framework de testes basicos do backend.
+pytest>=8.2,<9.0

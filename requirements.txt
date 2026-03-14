@@ -1,0 +1,2 @@
+# Dependencias Python expostas na raiz para ambientes como Vercel.
+-r backend/requirements.txt
