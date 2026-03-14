@@ -42,6 +42,16 @@ class Settings:
         return self.root_dir / "backend"
 
     @property
+    def frontend_dir(self) -> Path:
+        """Retorna a pasta do frontend."""
+        return self.root_dir / "frontend"
+
+    @property
+    def frontend_dist_dir(self) -> Path:
+        """Retorna a pasta do frontend compilado para producao/demo web."""
+        return self.frontend_dir / "dist"
+
+    @property
     def writable_root_dir(self) -> Path:
         """Retorna a base gravavel usada por sessoes, logs, backups e relatorios.
 

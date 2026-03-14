@@ -1,17 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "cd frontend && npm install",
+  "installCommand": "pip install -r requirements.txt && cd frontend && npm install",
   "buildCommand": "cd frontend && npm run build",
-  "outputDirectory": "frontend/dist",
-  "functions": {
-    "api/**/*.py": {
-      "excludeFiles": "{.venv/**,frontend/**,tests/**,docs/**,examples/**,logs/**,reports/**,backups/**,.pytest_cache/**,node_modules/**}"
-    }
-  },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:path((?!api/).*)",
-      "destination": "/index.html"
+      "src": "/(.*)",
+      "dest": "/api/index.py"
     }
   ]
 }
